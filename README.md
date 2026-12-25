@@ -6,10 +6,12 @@ This repository provides the preprocessed EEG data, behavioral data, and MATLAB 
 
 ```text
 data/
-    <participant_id>-same.mat
-    <participant_id>-diff.mat
-    behaviordata.xlsx
+    S001-same.mat
+    S001-diff.mat
+    S002-same.mat
+    S002-diff.mat
     ...
+    behaviordata.xlsx
 code/
     main.m
     pn_eegPLV_hyper.m
@@ -84,8 +86,8 @@ The workbook contains 6,132 puzzle-piece movement records from the 36 participan
 
 | Variable | Description |
 |---|---|
-| `subnum_full` | Full participant identifier, used to match the behavioral records to the EEG files. |
-| `subnum` | Two-digit participant identifier. |
+| `subnum_full` | Pseudonymized participant identifier (e.g., S001, S002), used to match behavioral records to EEG files. |
+| `subnum` | Sequential pseudonymized participant number (e.g., 1, 2, 3). |
 | `Type` | Experimental condition for the current puzzle-piece movement, using the 12 condition codes defined in Section 2.1. |
 | `Duration` | Time elapsed from the initiation to the successful placement of the current puzzle piece. |
 | `reaction_time_new` | Reaction time (s): the time interval from placement of the previous puzzle piece to the onset of movement of the current piece. The first piece in each puzzle is labeled `start` because there is no preceding movement. This variable is described as `reaction_time` in the `Note` worksheet. |
@@ -94,7 +96,7 @@ The workbook contains 6,132 puzzle-piece movement records from the 36 participan
 
 For the behavioral analyses in the manuscript, select the child-actor remote conditions (111, 121, 211 and 221). For RT, retain records with `RT_analysis = 1`, a numeric `reaction_time_new` value, and a reaction time between 0.5 and 5 s (inclusive). Calculate the median RT across valid puzzle-piece movements for each participant and condition. Moving duration is summarized by the participant's condition-level median `Duration`. The RT-specific exclusion flag and time-range criterion apply to RT, not automatically to moving duration. These participant-level measures provide the inputs for the 2 × 2 repeated-measures analyses of actual and believed partner identity.
 
-The behavioral and EEG records can be linked through `subnum_full` and the EEG filename prefix. Use matching pseudonymous identifiers across both datasets before public release; keep the linkage to the original identifiers separately under appropriate access control.
+The behavioral and EEG records are linked through pseudonymized participant identifiers (`subnum_full` and the EEG filename prefix). The same pseudonymous identifiers are used consistently across both datasets. The mapping between original and pseudonymous identifiers is maintained separately and is not included in this repository.
 
 ## 3. Analysis code
 
@@ -174,7 +176,7 @@ The current MATLAB code is a cleaned, standalone adaptation of the original scri
 
 ## 6. Data use and citation
 
-The dataset contains preprocessed EEG data from human research participants, including children. Data sharing and reuse must conform to the participant consent, the study's institutional ethics approval and any applicable access restrictions. Before making the repository public, verify that all identifiers and potentially identifying metadata have been removed or appropriately pseudonymized and that public distribution is permitted.
+The dataset contains preprocessed EEG data from human research participants, including children. Data sharing and reuse must conform to the participant consent, the study's institutional ethics approval and any applicable access restrictions. All participant identifiers in the shared dataset have been pseudonymized. The mapping between original and pseudonymous identifiers is excluded from this repository. Data sharing and reuse must comply with participant consent, institutional ethics approval, and applicable data protection requirements.
 
 When using these materials, please cite the accompanying article: *Who Is in Mind Matters: Emotional Bonds in Early Childhood Synchronize Child–Adult Interacting Brains*. Add the final bibliographic citation and DOI to this README when available.
 
