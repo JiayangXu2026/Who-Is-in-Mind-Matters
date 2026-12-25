@@ -19,7 +19,6 @@ code/
     calculate_IBD.m
     calculate_IBS.m
     find_components.m
-    README.md
 README.md
 ```
 
